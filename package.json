@@ -1,0 +1,18 @@
+{
+  "name": "andaaz-se",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Andaaz Se \u2014 multilingual, voice-powered family recipe preservation (Amazon Transcribe + Amazon Bedrock + S3 + DynamoDB)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix client install && npm --prefix server install",
+    "dev": "concurrently -n server,client -c green,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix client test && npm --prefix server test",
+    "verify:aws": "npm --prefix server run verify:aws --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
